@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Nexora dark theme tokens — tweak these once real values are known */
+@theme {
+  --color-bg: #07080c;
+  --color-surface: #0e1016;
+  --color-surface-2: #151821;
+  --color-border: #1f2330;
+  --color-text: #e8eaf0;
+  --color-muted: #8b91a3;
+  --color-accent: #7c5cff;
+  --color-accent-2: #22d3ee;
+  /* High-contrast button (Sign in, logo box): white on the dark theme */
+  --color-cta: #ffffff;
+  --color-cta-text: #000000;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+html { color-scheme: dark; }
+body {
+  @apply bg-bg text-text font-sans antialiased;
+  min-height: 100vh;
+}
+
+
+/* Light navbar, used while the Shop menu is open: everything inside the
+   header (links, search, icons, dropdown) picks these colours up. */
+.nav-light {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f4f4f5;
+  --color-border: #e4e4e7;
+  --color-text: #0a0a0a;
+  --color-muted: #3f3f46;
+  --color-cta: #0a0a0a;
+  --color-cta-text: #ffffff;
+  color-scheme: light;
+  color: var(--color-text);
+}
+
+
+/* Hero progress line: fills left → right; its end advances the slide */
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-progress-fill { animation: hero-progress linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress-fill { animation: none; transform: scaleX(1); }
+}
+
+/* Perks strips: slide by one copy of the list (left, or right for the reverse row), then repeat seamlessly */
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.marquee-track { animation: marquee 35s linear infinite; }
+.marquee-track-reverse { animation: marquee-reverse 35s linear infinite; }
+/* Each row pauses only while that row is hovered (kept here, not as a
+   Tailwind class, so it outranks the animation rules above) */
+.marquee-track:hover,
+.marquee-track-reverse:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .marquee-track-reverse { animation: none; }
+}
