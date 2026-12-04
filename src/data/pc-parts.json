@@ -1,0 +1,493 @@
+[
+  {
+    "id": "processor",
+    "label": "Processor",
+    "parts": [
+      {
+        "id": "vertex-v5-8600",
+        "brand": "Vertex",
+        "name": "Vertex V5 8600",
+        "specs": [
+          "6 cores",
+          "Socket V7",
+          "65 W"
+        ],
+        "price": 18900,
+        "stock": 60,
+        "watts": 65,
+        "socket": "V7"
+      },
+      {
+        "id": "vertex-v9-9900x",
+        "brand": "Vertex",
+        "name": "Vertex V9 9900X",
+        "specs": [
+          "12 cores",
+          "Socket V7",
+          "140 W",
+          "Unlocked"
+        ],
+        "price": 44900,
+        "stock": 60,
+        "watts": 140,
+        "socket": "V7"
+      },
+      {
+        "id": "corex-c5-14500",
+        "brand": "Corex",
+        "name": "Corex C5 14500",
+        "specs": [
+          "14 cores",
+          "Socket C17",
+          "80 W"
+        ],
+        "price": 21900,
+        "stock": 60,
+        "watts": 80,
+        "socket": "C17"
+      },
+      {
+        "id": "corex-c9-14900k",
+        "brand": "Corex",
+        "name": "Corex C9 14900K",
+        "specs": [
+          "24 cores",
+          "Socket C17",
+          "180 W",
+          "Unlocked"
+        ],
+        "price": 52900,
+        "stock": 60,
+        "watts": 180,
+        "socket": "C17"
+      }
+    ]
+  },
+  {
+    "id": "motherboard",
+    "label": "Motherboard",
+    "parts": [
+      {
+        "id": "aster-b850-wifi",
+        "brand": "Aster",
+        "name": "Aster B850 Wi-Fi",
+        "specs": [
+          "Socket V7",
+          "ATX",
+          "DDR5",
+          "Wi-Fi 7"
+        ],
+        "price": 16900,
+        "stock": 42,
+        "watts": 25,
+        "socket": "V7"
+      },
+      {
+        "id": "aster-x870e-pro",
+        "brand": "Aster",
+        "name": "Aster X870E Pro",
+        "specs": [
+          "Socket V7",
+          "ATX",
+          "DDR5",
+          "PCIe 5.0"
+        ],
+        "price": 32900,
+        "stock": 18,
+        "watts": 30,
+        "socket": "V7"
+      },
+      {
+        "id": "nimbus-b760m",
+        "brand": "Nimbus",
+        "name": "Nimbus B760M",
+        "specs": [
+          "Socket C17",
+          "mATX",
+          "DDR5"
+        ],
+        "price": 12900,
+        "stock": 55,
+        "watts": 20,
+        "socket": "C17"
+      },
+      {
+        "id": "nimbus-z790-edge",
+        "brand": "Nimbus",
+        "name": "Nimbus Z790 Edge",
+        "specs": [
+          "Socket C17",
+          "ATX",
+          "DDR5",
+          "Wi-Fi 7"
+        ],
+        "price": 27900,
+        "stock": 24,
+        "watts": 30,
+        "socket": "C17"
+      }
+    ]
+  },
+  {
+    "id": "memory",
+    "label": "Memory",
+    "parts": [
+      {
+        "id": "kestrel-16-5600",
+        "brand": "Kestrel",
+        "name": "Kestrel 16GB DDR5-5600",
+        "specs": [
+          "2 × 8GB",
+          "CL40"
+        ],
+        "price": 5400,
+        "stock": 80,
+        "watts": 6,
+        "sticks": 2
+      },
+      {
+        "id": "kestrel-32-6000",
+        "brand": "Kestrel",
+        "name": "Kestrel 32GB DDR5-6000",
+        "specs": [
+          "2 × 16GB",
+          "CL30"
+        ],
+        "price": 9900,
+        "stock": 64,
+        "watts": 8,
+        "sticks": 2
+      },
+      {
+        "id": "halo-32-6400",
+        "brand": "Halo",
+        "name": "Halo RGB 32GB DDR5-6400",
+        "specs": [
+          "2 × 16GB",
+          "CL32",
+          "RGB"
+        ],
+        "price": 12900,
+        "stock": 31,
+        "watts": 10,
+        "sticks": 2
+      },
+      {
+        "id": "halo-64-6000",
+        "brand": "Halo",
+        "name": "Halo RGB 64GB DDR5-6000",
+        "specs": [
+          "4 × 16GB",
+          "CL30",
+          "RGB"
+        ],
+        "price": 21900,
+        "stock": 12,
+        "watts": 16,
+        "sticks": 4
+      }
+    ]
+  },
+  {
+    "id": "gpu",
+    "label": "Graphics card",
+    "parts": [
+      {
+        "id": "prism-rx-7600",
+        "brand": "Prism",
+        "name": "Prism RX 7600",
+        "specs": [
+          "8GB GDDR6",
+          "165 W"
+        ],
+        "price": 27900,
+        "stock": 36,
+        "watts": 165,
+        "size": "short"
+      },
+      {
+        "id": "prism-rx-7800xt",
+        "brand": "Prism",
+        "name": "Prism RX 7800 XT",
+        "specs": [
+          "16GB GDDR6",
+          "263 W"
+        ],
+        "price": 51900,
+        "stock": 20,
+        "watts": 263,
+        "size": "long"
+      },
+      {
+        "id": "nova-gx-4070s",
+        "brand": "Nova",
+        "name": "Nova GX 4070 Super",
+        "specs": [
+          "12GB GDDR6X",
+          "220 W"
+        ],
+        "price": 59900,
+        "stock": 27,
+        "watts": 220,
+        "size": "long"
+      },
+      {
+        "id": "nova-gx-4080s",
+        "brand": "Nova",
+        "name": "Nova GX 4080 Super",
+        "specs": [
+          "16GB GDDR6X",
+          "320 W"
+        ],
+        "price": 104900,
+        "stock": 9,
+        "watts": 320,
+        "size": "long"
+      }
+    ]
+  },
+  {
+    "id": "cooler",
+    "label": "Cooler",
+    "parts": [
+      {
+        "id": "frost-tower-120",
+        "brand": "Frost",
+        "name": "Frost Tower 120",
+        "specs": [
+          "Air",
+          "120 mm",
+          "150 W TDP"
+        ],
+        "price": 2900,
+        "stock": 90,
+        "watts": 3,
+        "kind": "air"
+      },
+      {
+        "id": "frost-dual-140",
+        "brand": "Frost",
+        "name": "Frost Dual 140",
+        "specs": [
+          "Air",
+          "2 × 140 mm",
+          "220 W TDP"
+        ],
+        "price": 5900,
+        "stock": 44,
+        "watts": 5,
+        "kind": "air"
+      },
+      {
+        "id": "glacier-240",
+        "brand": "Glacier",
+        "name": "Glacier 240 AIO",
+        "specs": [
+          "Liquid",
+          "240 mm",
+          "250 W TDP"
+        ],
+        "price": 9900,
+        "stock": 38,
+        "watts": 8,
+        "kind": "liquid"
+      },
+      {
+        "id": "glacier-360",
+        "brand": "Glacier",
+        "name": "Glacier 360 AIO",
+        "specs": [
+          "Liquid",
+          "360 mm",
+          "300 W TDP",
+          "RGB"
+        ],
+        "price": 14900,
+        "stock": 21,
+        "watts": 12,
+        "kind": "liquid"
+      }
+    ]
+  },
+  {
+    "id": "psu",
+    "label": "Power supply",
+    "parts": [
+      {
+        "id": "volt-650-bronze",
+        "brand": "Volt",
+        "name": "Volt 650 Bronze",
+        "specs": [
+          "650 W",
+          "80+ Bronze"
+        ],
+        "price": 5900,
+        "stock": 70,
+        "watts": 0,
+        "capacity": 650
+      },
+      {
+        "id": "volt-750-gold",
+        "brand": "Volt",
+        "name": "Volt 750 Gold",
+        "specs": [
+          "750 W",
+          "80+ Gold",
+          "Modular"
+        ],
+        "price": 8900,
+        "stock": 52,
+        "watts": 0,
+        "capacity": 750
+      },
+      {
+        "id": "volt-850-gold",
+        "brand": "Volt",
+        "name": "Volt 850 Gold",
+        "specs": [
+          "850 W",
+          "80+ Gold",
+          "Modular"
+        ],
+        "price": 11900,
+        "stock": 40,
+        "watts": 0,
+        "capacity": 850
+      },
+      {
+        "id": "volt-1000-platinum",
+        "brand": "Volt",
+        "name": "Volt 1000 Platinum",
+        "specs": [
+          "1000 W",
+          "80+ Platinum",
+          "Modular"
+        ],
+        "price": 19900,
+        "stock": 16,
+        "watts": 0,
+        "capacity": 1000
+      }
+    ]
+  },
+  {
+    "id": "case",
+    "label": "Case",
+    "parts": [
+      {
+        "id": "atlas-mesh",
+        "brand": "Atlas",
+        "name": "Atlas Mesh",
+        "specs": [
+          "Mid tower",
+          "Mesh front",
+          "Black"
+        ],
+        "price": 6900,
+        "stock": 48,
+        "watts": 0,
+        "color": "#27272a"
+      },
+      {
+        "id": "atlas-glass-white",
+        "brand": "Atlas",
+        "name": "Atlas Glass White",
+        "specs": [
+          "Mid tower",
+          "Tempered glass",
+          "White"
+        ],
+        "price": 8900,
+        "stock": 33,
+        "watts": 0,
+        "color": "#f4f4f5"
+      },
+      {
+        "id": "orbit-air",
+        "brand": "Orbit",
+        "name": "Orbit Air",
+        "specs": [
+          "Mid tower",
+          "Airflow",
+          "Lilac"
+        ],
+        "price": 7900,
+        "stock": 26,
+        "watts": 0,
+        "color": "#c4b5fd"
+      },
+      {
+        "id": "orbit-xl",
+        "brand": "Orbit",
+        "name": "Orbit XL",
+        "specs": [
+          "Full tower",
+          "Tempered glass",
+          "Black"
+        ],
+        "price": 12900,
+        "stock": 14,
+        "watts": 0,
+        "color": "#18181b"
+      }
+    ]
+  },
+  {
+    "id": "storage",
+    "label": "Storage",
+    "parts": [
+      {
+        "id": "swift-1tb",
+        "brand": "Swift",
+        "name": "Swift 1TB NVMe",
+        "specs": [
+          "PCIe 4.0",
+          "7,000 MB/s"
+        ],
+        "price": 6900,
+        "stock": 85,
+        "watts": 5,
+        "kind": "nvme"
+      },
+      {
+        "id": "swift-2tb",
+        "brand": "Swift",
+        "name": "Swift 2TB NVMe",
+        "specs": [
+          "PCIe 4.0",
+          "7,300 MB/s"
+        ],
+        "price": 11900,
+        "stock": 61,
+        "watts": 6,
+        "kind": "nvme"
+      },
+      {
+        "id": "swift-pro-2tb",
+        "brand": "Swift",
+        "name": "Swift Pro 2TB NVMe",
+        "specs": [
+          "PCIe 5.0",
+          "12,400 MB/s"
+        ],
+        "price": 18900,
+        "stock": 19,
+        "watts": 8,
+        "kind": "nvme"
+      },
+      {
+        "id": "vault-4tb",
+        "brand": "Vault",
+        "name": "Vault 4TB HDD",
+        "specs": [
+          "3.5\" SATA",
+          "7,200 rpm"
+        ],
+        "price": 8900,
+        "stock": 40,
+        "watts": 8,
+        "kind": "hdd"
+      }
+    ]
+  }
+]

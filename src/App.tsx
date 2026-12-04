@@ -1,7 +1,17 @@
+import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/navbar/Navbar'
 import CursorRing from './components/CursorRing'
+import ScrollProgress from './components/ScrollProgress'
+import Footer from './components/footer/Footer'
 import Home from './pages/Home'
+import Shop from './pages/Shop'
+import PcBuilder from './pages/PcBuilder'
+import Offers from './pages/Offers'
+import SignIn from './pages/SignIn'
+import Profile from './pages/account/Profile'
+import Orders from './pages/account/Orders'
+import Wishlist from './pages/account/Wishlist'
 
 // Temporary placeholder until each page is built
 function Placeholder() {
@@ -16,17 +26,38 @@ function Placeholder() {
   )
 }
 
+// Start each new page at the top
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
 export default function App() {
   return (
     <>
+      <ScrollToTop />
+      <ScrollProgress />
       <CursorRing />
       <Navbar />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/shop/:category" element={<Shop />} />
+          <Route path="/new-in" element={<Shop />} />
+          <Route path="/pc-builder" element={<PcBuilder />} />
+          <Route path="/offers" element={<Offers />} />
+          <Route path="/sign-in" element={<SignIn />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/wishlist" element={<Wishlist />} />
           <Route path="*" element={<Placeholder />} />
         </Routes>
       </main>
+      <Footer />
     </>
   )
 }

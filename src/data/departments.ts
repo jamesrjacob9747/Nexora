@@ -1,4 +1,5 @@
 import { shopCategories, type ShopCategory } from './nav'
+import { productsIn } from './products'
 
 /**
  * Images for the Departments grid, in grid order:
@@ -6,7 +7,8 @@ import { shopCategories, type ShopCategory } from './nav'
  * then Smartwatches, Tablets, Accessories along the bottom.
  * To add the images: put them in public/departments/ and set `image`,
  * e.g. image: '/departments/smartphones.jpg'. Empty = placeholder tile.
- * `devices` is the count shown on the tile ("6 devices").
+ * `devices` is the count shown on the tile ("6 devices"); it is the number
+ * of products in that category's JSON file (src/data/products/).
  */
 export type DepartmentTile = { category: ShopCategory; devices: number; image?: string }
 
@@ -16,11 +18,16 @@ const cat = (name: string) => {
   return c
 }
 
+const tile = (name: string, image = ''): DepartmentTile => {
+  const category = cat(name)
+  return { category, devices: productsIn(category.slug).length, image }
+}
+
 export const departmentTiles: DepartmentTile[] = [
-  { category: cat('Smartphones'), devices: 6, image: '' },
-  { category: cat('Laptops'), devices: 2, image: '' },
-  { category: cat('Headphones'), devices: 5, image: '' },
-  { category: cat('Smartwatches'), devices: 2, image: '' },
-  { category: cat('Tablets'), devices: 2, image: '' },
-  { category: cat('Accessories'), devices: 7, image: '' },
+  tile('Smartphones'),
+  tile('Laptops'),
+  tile('Headphones'),
+  tile('Smartwatches'),
+  tile('Tablets'),
+  tile('Accessories'),
 ]

@@ -7,6 +7,8 @@ import ShopDropdown from './ShopDropdown'
 import MobileMenu from './MobileMenu'
 import SearchBar from './SearchBar'
 import IconButton from './IconButton'
+import AccountMenu from './AccountMenu'
+import { useAccount } from '../../store/account'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -19,6 +21,9 @@ export default function Navbar() {
   const closeTimer = useRef<number | undefined>(undefined)
   const hoverOpenedAt = useRef(0)
   const location = useLocation()
+  const { user, wishlist } = useAccount()
+  // Pages with a light background get the white navbar
+  const lightPage = ['/new-in', '/pc-builder', '/offers', '/sign-in', '/profile', '/orders', '/wishlist'].some((p) => location.pathname.startsWith(p))
 
   // Glass background once the page scrolls
   useEffect(() => {
@@ -68,7 +73,7 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease }}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter,color] duration-300 ${
-        shopOpen
+        shopOpen || lightPage
           ? 'nav-light border-b border-border bg-bg/85 backdrop-blur-xl'
           : scrolled || mobileOpen || searchOpen
             ? 'border-b border-border bg-bg/70 backdrop-blur-xl'
@@ -162,20 +167,39 @@ export default function Navbar() {
           <IconButton label="Search" className="lg:hidden" onClick={() => setSearchOpen((o) => !o)}>
             <Search size={19} />
           </IconButton>
-          <IconButton label="Wishlist" to="/wishlist">
+          <IconButton label="Wishlist" to="/wishlist" className="relative">
             <Heart size={19} />
+            <AnimatePresence>
+              {wishlist.length > 0 && (
+                <motion.span
+                  key={wishlist.length}
+                  initial={{ scale: 0.4, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.4, opacity: 0 }}
+                  className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[9px] font-bold text-white"
+                >
+                  {wishlist.length}
+                </motion.span>
+              )}
+            </AnimatePresence>
           </IconButton>
           <IconButton label="Bag" to="/cart">
             <ShoppingBag size={19} />
           </IconButton>
+{user ? (
+            <div className="hidden md:block">
+              <AccountMenu />
+            </div>
+          ) : (
           <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} className="ml-1 hidden md:block">
-            <Link
-              to="/sign-in"
-              className="block rounded-full bg-cta px-5 py-2 text-sm font-semibold text-cta-text transition-[background-color,color,box-shadow] duration-300 hover:bg-cta/90 hover:shadow-[0_0_24px_-4px] hover:shadow-cta/45"
-            >
-              Sign in
-            </Link>
-          </motion.div>
+              <Link
+                to="/sign-in"
+                className="block rounded-full bg-cta px-5 py-2 text-sm font-semibold text-cta-text transition-[background-color,color,box-shadow] duration-300 hover:bg-cta/90 hover:shadow-[0_0_24px_-4px] hover:shadow-cta/45"
+              >
+                Sign in
+              </Link>
+            </motion.div>
+          )}
 
         {/* Mobile toggle */}
         <button

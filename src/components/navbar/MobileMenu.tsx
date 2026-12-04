@@ -1,13 +1,17 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Link, NavLink } from 'react-router-dom'
-import { ChevronDown } from 'lucide-react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { ChevronDown, LogOut } from 'lucide-react'
+import { useAccount } from '../../store/account'
+import { accountLinks } from './AccountMenu'
 import { navLinks, shopCategories } from '../../data/nav'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
 export default function MobileMenu() {
   const [shopOpen, setShopOpen] = useState(false)
+  const { user, signOut } = useAccount()
+  const navigate = useNavigate()
 
   return (
     <motion.div
@@ -78,14 +82,46 @@ export default function MobileMenu() {
             </NavLink>
           </motion.li>
         ))}
-        <motion.li variants={item} className="pt-3">
-          <Link
-            to="/sign-in"
-            className="block rounded-full bg-cta py-3 text-center text-sm font-semibold text-cta-text transition-colors hover:bg-cta/90"
-          >
-            Sign in
-          </Link>
-        </motion.li>
+{user ? (
+          <motion.li variants={item} className="mt-3 border-t border-border pt-3">
+            {accountLinks.map(({ label, to, icon: Icon }) => (
+              <NavLink
+                key={to}
+                to={to}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium hover:bg-surface-2 ${isActive ? 'text-accent-2' : 'text-text'}`
+                }
+              >
+                <Icon size={18} />
+                {label}
+              </NavLink>
+            ))}
+            <div className="mt-2 border-t border-border px-3 pt-3">
+              <p className="text-sm font-semibold text-text">{user.name}</p>
+              <p className="text-xs text-muted">{user.email}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                navigate('/')
+                signOut()
+              }}
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-border py-3 text-sm font-semibold text-red-500 hover:bg-surface-2"
+            >
+              <LogOut size={16} />
+              Sign out
+            </button>
+          </motion.li>
+        ) : (
+          <motion.li variants={item} className="pt-3">
+            <Link
+              to="/sign-in"
+              className="block rounded-full bg-cta py-3 text-center text-sm font-semibold text-cta-text transition-colors hover:bg-cta/90"
+            >
+              Sign in
+            </Link>
+          </motion.li>
+        )}
       </motion.ul>
     </motion.div>
   )
