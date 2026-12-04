@@ -4,12 +4,14 @@ import { Link } from 'react-router-dom'
 import { Check, Heart, Plus, Star } from 'lucide-react'
 import { formatPrice, productUrl, type Product } from '../../data/products'
 import { useAccount } from '../../store/account'
+import { useCart } from '../../store/cart'
 
 /**
  * Reusable product card, used on the home page ("What people are actually
  * buying") and on every shop category page.
  * One rounded box: edge-to-edge image with a favourite heart (top right),
  * then brand + rating, name, price, and a black "+" add-to-bag button.
+ * On hover the photo cross-fades to the product's second photo (hoverImage).
  */
 export default function ProductCard({
   product: p,
@@ -25,6 +27,7 @@ export default function ProductCard({
   const { isWished, toggleWish } = useAccount()
   const fav = isWished(p.id)
   const [added, setAdded] = useState(false)
+  const { add } = useCart()
   // One box holds the image and all the details
   return (
     <div className={`group relative h-full overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.25)] ${className}`}>
@@ -44,7 +47,19 @@ export default function ProductCard({
                 }`}
                 draggable={false}
               />
-            ) : (
+            ) : null}
+            {/* Second photo: fades in over the first while the card is hovered */}
+            {p.hoverImage && (
+              <img
+                src={p.hoverImage}
+                alt=""
+                aria-hidden
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+                draggable={false}
+              />
+            )}
+            {!p.image && (
               <div
                 className="grid h-full w-full place-items-center"
                 style={{ background: `radial-gradient(circle at 50% 45%, ${color}26, #e4e4e7 90%)` }}
@@ -85,6 +100,7 @@ export default function ProductCard({
       <motion.button
         type="button"
         onClick={() => {
+          add({ id: p.id, name: `${p.brand} ${p.name}`, price: p.price })
           setAdded(true)
           window.setTimeout(() => setAdded(false), 1400)
         }}

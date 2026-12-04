@@ -9,6 +9,7 @@ import SearchBar from './SearchBar'
 import IconButton from './IconButton'
 import AccountMenu from './AccountMenu'
 import { useAccount } from '../../store/account'
+import { useCart } from '../../store/cart'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -22,10 +23,11 @@ export default function Navbar() {
   const hoverOpenedAt = useRef(0)
   const location = useLocation()
   const { user, wishlist } = useAccount()
+  const { count: cartCount } = useCart()
   // Pages with a light background get the white navbar
-  const lightPage = ['/new-in', '/pc-builder', '/offers', '/sign-in', '/profile', '/orders', '/wishlist'].some((p) => location.pathname.startsWith(p))
+  const lightPage = ['/new-in', '/cart', '/pc-builder', '/offers', '/sign-in', '/profile', '/orders', '/wishlist'].some((p) => location.pathname.startsWith(p))
 
-  // Glass background once the page scrolls
+  // White background once the page scrolls (on every page)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
@@ -73,9 +75,9 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease }}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter,color] duration-300 ${
-        shopOpen || lightPage
-          ? 'nav-light border-b border-border bg-bg/85 backdrop-blur-xl'
-          : scrolled || mobileOpen || searchOpen
+        shopOpen || lightPage || scrolled
+          ? 'nav-light border-b border-border bg-bg/90 backdrop-blur-xl'
+          : mobileOpen || searchOpen
             ? 'border-b border-border bg-bg/70 backdrop-blur-xl'
             : 'border-b border-transparent bg-transparent'
       }`}
@@ -183,8 +185,22 @@ export default function Navbar() {
               )}
             </AnimatePresence>
           </IconButton>
-          <IconButton label="Bag" to="/cart">
+          <IconButton label={cartCount ? `Bag, ${cartCount} items` : 'Bag'} to="/cart" className="relative">
             <ShoppingBag size={19} />
+            <AnimatePresence>
+              {cartCount > 0 && (
+                <motion.span
+                  key={cartCount}
+                  initial={{ scale: 0.4, opacity: 0 }}
+                  animate={{ scale: [1.35, 1], opacity: 1 }}
+                  exit={{ scale: 0.4, opacity: 0 }}
+                  transition={{ duration: 0.3, ease }}
+                  className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[9px] font-bold text-white"
+                >
+                  {cartCount > 99 ? '99+' : cartCount}
+                </motion.span>
+              )}
+            </AnimatePresence>
           </IconButton>
 {user ? (
             <div className="hidden md:block">

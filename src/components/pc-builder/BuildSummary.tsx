@@ -4,6 +4,7 @@ import { Check, ShoppingCart, Zap } from 'lucide-react'
 import { formatPrice } from '../../data/products'
 import { partsTotal, pcSlots, powerUse, type Build } from '../../data/pcBuilder'
 import CasePreview from './CasePreview'
+import { useCart } from '../../store/cart'
 
 /**
  * Right column: 3D preview + Open up, then power use, parts / price totals,
@@ -18,6 +19,7 @@ export default function BuildSummary({ build, problem }: { build: Build; problem
   const ready = complete && !problem
   const capacity = build.psu?.capacity
   const [added, setAdded] = useState(false)
+  const { add } = useCart()
 
   useEffect(() => setAdded(false), [build])
 
@@ -88,7 +90,13 @@ export default function BuildSummary({ build, problem }: { build: Build; problem
       <motion.button
         type="button"
         disabled={!ready}
-        onClick={() => setAdded(true)}
+        onClick={() => {
+          if (added) return // one click adds this build once
+          // Each finished build is its own cart line, named after its parts
+          const key = pcSlots.map((s) => build[s.id]?.id ?? '').join('|')
+          add({ id: `custom-pc:${key}`, name: 'Custom PC build', price: total })
+          setAdded(true)
+        }}
         whileTap={ready ? { scale: 0.98 } : undefined}
         className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-black text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:text-white"
       >

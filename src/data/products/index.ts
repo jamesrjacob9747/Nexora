@@ -10,6 +10,7 @@ import catalog from './catalog.json'
  *                 smartwatches, tablets, accessories)
  *   releaseDate – YYYY-MM-DD, used by "Newest first"
  *   image       – photo URL (empty = placeholder with the category icon)
+ *   hoverImage  – a second photo, shown on the product card while hovered
  * The strings are turned into numbers here for sorting and filtering.
  */
 type CatalogEntry = {
@@ -21,6 +22,7 @@ type CatalogEntry = {
   category: string
   releaseDate: string
   image?: string
+  hoverImage?: string
 }
 
 export type Product = {
@@ -34,6 +36,7 @@ export type Product = {
   reviews: number
   releaseDate: string
   image?: string
+  hoverImage?: string // second photo, shown while the card is hovered
   category: ShopCategory
 }
 
@@ -77,6 +80,7 @@ function toProduct(e: CatalogEntry): Product | null {
     reviews: Number(n),
     releaseDate: e.releaseDate,
     image: e.image || undefined,
+    hoverImage: e.hoverImage || undefined,
     category,
   }
 }

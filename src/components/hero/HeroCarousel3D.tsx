@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { heroSlides } from '../../data/hero'
 
 const ease = [0.65, 0, 0.35, 1] as const
-const PANEL = 0.5 // panel width as a fraction of the stage width
+const PANEL = 0.56 // panel width as a fraction of the stage width
 
 /**
  * 3D cylinder carousel: the images sit around a vertical cylinder that turns
  * one step at a time. The front image is the one in focus; the others stay
  * visible behind it, smaller, darker and blurred.
  * The hero owns `turn` so the text on the left stays in step with the front image.
+ * On top: a white light ray that sweeps across the front panel on its own
+ * loop (it does not restart when the image changes), a soft reflection on
+ * the floor, and edge fades so the panels melt into the dark background.
  */
 type Props = {
   turn: number // grows without wrapping so the cylinder always spins the same way
@@ -35,10 +38,14 @@ export default function HeroCarousel3D({ turn, onSelect, onHoverChange }: Props)
   const panelW = width * PANEL
   const radius = (panelW / 2 / Math.tan(Math.PI / n)) * 1.15 // a little gap between panels
   const active = ((turn % n) + n) % n
+  const panelH = panelW * 1.25 // panels are 4:5
+  const stageH = width * 0.8 // stage is 5:4
+  const frontLeft = `${50 - (PANEL * 100) / 2}%`
+  const activeImage = heroSlides[active].image ?? heroSlides[active].category.image
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[560px]"
+      className="relative mx-auto w-full max-w-[720px]"
       onMouseEnter={() => onHoverChange(true)}
       onMouseLeave={() => onHoverChange(false)}
     >
@@ -54,7 +61,8 @@ export default function HeroCarousel3D({ turn, onSelect, onHoverChange }: Props)
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="relative aspect-[5/4] w-full"
+        // Mask: the outer panels fade to transparent, so they melt into whatever is behind
+        className="relative aspect-[5/4] w-full [mask-image:radial-gradient(ellipse_75%_95%_at_50%_50%,black_55%,transparent_100%)]"
         style={{ perspective: width * 2.4 || 1200 }}
       >
         {width > 0 && (
@@ -92,7 +100,12 @@ export default function HeroCarousel3D({ turn, onSelect, onHoverChange }: Props)
                     style={depth === 0 ? { borderColor: `${color}99` } : undefined}
                   >
                     {(slide.image ?? slide.category.image) ? (
-                      <img src={slide.image ?? slide.category.image} alt={name} className="h-full w-full object-cover" draggable={false} />
+                      <div className="relative h-full w-full">
+                        <img src={slide.image ?? slide.category.image} alt={name} className="h-full w-full object-cover" draggable={false} />
+                        {/* Fade the bottom into the page and light the top edge, so the photo sits in the scene */}
+                        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent via-35% to-transparent" />
+                        <div aria-hidden className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10" />
+                      </div>
                     ) : (
                       <div
                         className="flex h-full w-full flex-col items-center justify-center gap-4"
@@ -108,7 +121,42 @@ export default function HeroCarousel3D({ turn, onSelect, onHoverChange }: Props)
             })}
           </motion.div>
         )}
+
+        {/* Light ray over the front panel: a "\" line sweeping bottom-left → top-right on its own loop */}
+        {width > 0 && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute overflow-hidden rounded-3xl"
+            style={{ width: panelW, height: panelH, left: frontLeft, top: (stageH - panelH) / 2 }}
+          >
+            <div className="hero-ray">
+              <span className="hero-ray-line" />
+            </div>
+          </div>
+        )}
       </motion.div>
+
+      {/* Reflection of the front image on the floor */}
+      {width > 0 && activeImage && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute overflow-hidden rounded-3xl [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.35),transparent_45%)]"
+          style={{ width: panelW, height: panelH, left: frontLeft, top: (stageH + panelH) / 2 + 10 }}
+        >
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={activeImage}
+              src={activeImage}
+              alt=""
+              className="absolute inset-0 h-full w-full -scale-y-100 object-cover blur-[2px]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.9, ease }}
+            />
+          </AnimatePresence>
+        </div>
+      )}
 
       {/* Floor shadow */}
       <div aria-hidden className="mx-auto -mt-[4%] h-6 w-1/2 rounded-[50%] bg-black/70 blur-xl" />

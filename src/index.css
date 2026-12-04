@@ -47,6 +47,59 @@ body {
   .hero-progress-fill { animation: none; transform: scaleX(1); }
 }
 
+/* Hero light ray: a soft, translucent golden-white "\" line (top-left →
+   bottom-right) that drifts slowly across the front carousel panel from its
+   bottom-left corner to its top-right corner. One sweep takes 7.5 s, longer
+   than a slide (5 s), so the same ray carries on over the next image; it
+   runs on its own clock and never restarts when the slide changes.
+   The band is a soft, even glow about one inch (96px) wide at its widest:
+   it starts narrower, is widest and brightest at the middle of the panel
+   (where the line is longest), then narrows again at the top corner. */
+.hero-ray {
+  position: absolute;
+  inset: 0;
+  animation: hero-ray 7.5s linear infinite;
+}
+.hero-ray-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 320%;
+  height: 96px; /* about one inch wide at its widest */
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.hero-ray-line::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 236, 196, 0.05) 18%,
+    rgba(255, 242, 216, 0.12) 38%,
+    rgba(255, 246, 226, 0.16) 50%,
+    rgba(255, 242, 216, 0.12) 62%,
+    rgba(255, 236, 196, 0.05) 82%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  filter: blur(4px);
+  animation: hero-ray-thickness 7.5s ease-in-out infinite;
+}
+@keyframes hero-ray {
+  0% { transform: translate(-100%, 100%); }
+  100% { transform: translate(100%, -100%); }
+}
+@keyframes hero-ray-thickness {
+  0%, 100% { transform: scaleY(0.4); opacity: 0; }
+  15%, 85% { opacity: 0.7; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ray { animation: none; display: none; }
+  .hero-ray-line::before { animation: none; }
+}
+
 /* Perks strips: slide by one copy of the list (left, or right for the reverse row), then repeat seamlessly */
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }

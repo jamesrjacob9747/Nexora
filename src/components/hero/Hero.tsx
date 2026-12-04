@@ -40,7 +40,7 @@ export default function Hero() {
       />
       <div aria-hidden className="pointer-events-none absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-accent/20 blur-[120px]" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-24">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-4 lg:px-8 lg:py-24">
         {/* Left: copy for the category in front */}
         <motion.div
           initial="hidden"
@@ -141,6 +141,14 @@ export default function Hero() {
 
       {/* Progress bar: one line per image, filled in each category's colour */}
       <div className="relative mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+        {/* Giant "NEXORA" behind the bar, outline only (no fill); sits on the bottom edge so it is never cut off */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 select-none text-center text-[clamp(4.5rem,18vw,15rem)] font-extrabold uppercase leading-none tracking-[-0.02em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.1)]"
+        >
+          Nexora
+        </span>
+        <div className="relative">
         <HeroProgress
           active={active}
           turn={turn}
@@ -149,6 +157,7 @@ export default function Hero() {
           onComplete={() => setTurn((t) => t + 1)}
           onSelect={goTo}
         />
+        </div>
       </div>
     </section>
   )

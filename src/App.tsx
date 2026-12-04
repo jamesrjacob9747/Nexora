@@ -12,6 +12,7 @@ import SignIn from './pages/SignIn'
 import Profile from './pages/account/Profile'
 import Orders from './pages/account/Orders'
 import Wishlist from './pages/account/Wishlist'
+import Cart from './pages/Cart'
 
 // Temporary placeholder until each page is built
 function Placeholder() {
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/orders" element={<Orders />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/cart" element={<Cart />} />
           <Route path="*" element={<Placeholder />} />
         </Routes>
       </main>
