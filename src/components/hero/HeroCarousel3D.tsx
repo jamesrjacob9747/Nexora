@@ -91,8 +91,8 @@ export default function HeroCarousel3D({ turn, onSelect, onHoverChange }: Props)
                     }`}
                     style={depth === 0 ? { borderColor: `${color}99` } : undefined}
                   >
-                    {slide.image ? (
-                      <img src={slide.image} alt={name} className="h-full w-full object-cover" draggable={false} />
+                    {(slide.image ?? slide.category.image) ? (
+                      <img src={slide.image ?? slide.category.image} alt={name} className="h-full w-full object-cover" draggable={false} />
                     ) : (
                       <div
                         className="flex h-full w-full flex-col items-center justify-center gap-4"

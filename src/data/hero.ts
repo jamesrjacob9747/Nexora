@@ -3,8 +3,8 @@ import { shopCategories, type ShopCategory } from './nav'
 /**
  * Hero slides: one per shop category, in the same order as the Shop menu.
  * Each headline is split into parts so some words are bold and some italic.
- * To use real carousel images: put them in public/hero/ and set `image`,
- * e.g. image: '/hero/smartphones.png'. Empty = placeholder tile with the icon.
+ * Each slide shows its category photo (see nav.ts); set `image` here to use
+ * a different picture for the carousel.
  */
 export type HeadlinePart = { text: string; style: 'bold' | 'italic' }
 export type HeroSlide = { category: ShopCategory; headline: HeadlinePart[]; image?: string }
@@ -18,10 +18,10 @@ const cat = (name: string) => {
 }
 
 export const heroSlides: HeroSlide[] = [
-  { category: cat('Smartphones'), headline: [b('Pocket-sized'), i('flagships')], image: '' },
-  { category: cat('Laptops'), headline: [b('Silicon that'), i('thinks'), b('faster')], image: '' },
-  { category: cat('Headphones'), headline: [b('Silence'), i('engineered')], image: '' },
-  { category: cat('Smartwatches'), headline: [b('Time'), i('re-imagined')], image: '' },
-  { category: cat('Tablets'), headline: [b('Canvas meets'), i('compute')], image: '' },
-  { category: cat('Accessories'), headline: [b('The'), i('details'), b('that matter')], image: '' },
+  { category: cat('Smartphones'), headline: [b('Pocket-sized'), i('flagships')] },
+  { category: cat('Laptops'), headline: [b('Silicon that'), i('thinks'), b('faster')] },
+  { category: cat('Headphones'), headline: [b('Silence'), i('engineered')] },
+  { category: cat('Smartwatches'), headline: [b('Time'), i('re-imagined')] },
+  { category: cat('Tablets'), headline: [b('Canvas meets'), i('compute')] },
+  { category: cat('Accessories'), headline: [b('The'), i('details'), b('that matter')] },
 ]

@@ -7,7 +7,7 @@
     "discounted_price": "₹5,990",
     "category": "accessories",
     "releaseDate": "2020-11-12",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Playstation_DualSense_Controller.png/960px-Playstation_DualSense_Controller.png"
+    "image": "/products/sony-playstation-5-dualsense-controller.png"
   },
   {
     "Brand": "Samsung",
@@ -17,7 +17,7 @@
     "discounted_price": "₹1,64,999",
     "category": "smartphones",
     "releaseDate": "2024-07-24",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Samsung_Galaxy_Z_Fold6.png"
+    "image": "/products/samsung-galaxy-z-fold-6.png"
   },
   {
     "Brand": "Apple",
@@ -27,7 +27,7 @@
     "discounted_price": "₹10,900",
     "category": "accessories",
     "releaseDate": "2021-04-30",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Apple_AirTag.svg/960px-Apple_AirTag.svg.png"
+    "image": "/products/airtag-4-pack.png"
   },
   {
     "Brand": "OnePlus",
@@ -37,7 +37,7 @@
     "discounted_price": "₹9,999",
     "category": "headphones",
     "releaseDate": "2023-02-07",
-    "image": "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=900&q=80&auto=format&fit=crop"
+    "image": "/products/oneplus-buds-pro-2.jpg"
   },
   {
     "Brand": "Samsung",
@@ -47,7 +47,7 @@
     "discounted_price": "₹14,999",
     "category": "accessories",
     "releaseDate": "2019-01-22",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Samsung_NVMe_M.2_970_EVO_Plus_18540.jpg/960px-Samsung_NVMe_M.2_970_EVO_Plus_18540.jpg"
+    "image": "/products/samsung-970evo-plus-2tb-ssd.jpg"
   },
   {
     "Brand": "Dell",
@@ -57,7 +57,7 @@
     "discounted_price": "₹89,999",
     "category": "accessories",
     "releaseDate": "2023-08-29",
-    "image": "https://images.unsplash.com/photo-1666771410140-0573b232426e?w=900&q=80&auto=format&fit=crop"
+    "image": "/products/dell-ultrasharp-32-4k-monitor.jpg"
   },
   {
     "Brand": "Sony",
@@ -67,7 +67,7 @@
     "discounted_price": "₹2,99,990",
     "category": "accessories",
     "releaseDate": "2022-04-15",
-    "image": "https://images.unsplash.com/photo-1646861039459-fd9e3aabf3fb?w=900&q=80&auto=format&fit=crop"
+    "image": "/products/sony-65-bravia-xr-a95k-oled.jpg"
   },
   {
     "Brand": "Apple",
@@ -77,7 +77,7 @@
     "discounted_price": "₹79,900",
     "category": "smartphones",
     "releaseDate": "2024-09-20",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/IPhone_16_Vector.svg/960px-IPhone_16_Vector.svg.png"
+    "image": "/products/apple-iphone-16.png"
   },
   {
     "Brand": "Samsung",
@@ -87,7 +87,7 @@
     "discounted_price": "₹99,999",
     "category": "smartphones",
     "releaseDate": "2025-02-07",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Samsung_Galaxy_S25%2B.jpg/960px-Samsung_Galaxy_S25%2B.jpg"
+    "image": "/products/samsung-galaxy-s25.jpg"
   },
   {
     "Brand": "Sony",
@@ -97,7 +97,7 @@
     "discounted_price": "₹23,990",
     "category": "headphones",
     "releaseDate": "2023-07-25",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Sony_WF-1000XM4.jpg/960px-Sony_WF-1000XM4.jpg"
+    "image": "/products/sony-wf-1000xm5-tws.jpg"
   },
   {
     "Brand": "Samsung",
@@ -107,7 +107,7 @@
     "discounted_price": "₹2,999",
     "category": "accessories",
     "releaseDate": "2023-03-01",
-    "image": "https://images.unsplash.com/photo-1586254116951-5263e2cdb44c?w=900&q=80&auto=format&fit=crop"
+    "image": "/products/samsung-65w-usb-c-charger.jpg"
   },
   {
     "Brand": "Apple",
@@ -117,7 +117,7 @@
     "discounted_price": "₹4,900",
     "category": "accessories",
     "releaseDate": "2020-10-23",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/MagSafe_%28iPhone%29.png/960px-MagSafe_%28iPhone%29.png"
+    "image": "/products/apple-magsafe-charger-15w.png"
   },
   {
     "Brand": "Samsung",
@@ -127,7 +127,7 @@
     "discounted_price": "₹1,09,999",
     "category": "tablets",
     "releaseDate": "2024-10-03",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Tab_S10_Ultra_frontal_image.png/960px-Tab_S10_Ultra_frontal_image.png"
+    "image": "/products/samsung-galaxy-tab-s10-ultra.png"
   },
   {
     "Brand": "Apple",
@@ -137,7 +137,7 @@
     "discounted_price": "₹1,09,900",
     "category": "tablets",
     "releaseDate": "2024-05-15",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/IPad_Pro_13-inch_backside.jpg/960px-IPad_Pro_13-inch_backside.jpg"
+    "image": "/products/ipad-pro-m4-12-9.jpg"
   },
   {
     "Brand": "Samsung",
@@ -147,7 +147,7 @@
     "discounted_price": "₹29,999",
     "category": "smartwatches",
     "releaseDate": "2024-07-24",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Galaxy_Watch_7.jpg/960px-Galaxy_Watch_7.jpg"
+    "image": "/products/samsung-galaxy-watch-7.jpg"
   },
   {
     "Brand": "Apple",
@@ -157,7 +157,7 @@
     "discounted_price": "₹49,900",
     "category": "smartwatches",
     "releaseDate": "2024-09-20",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Apple_Watch_Series_10.jpg/960px-Apple_Watch_Series_10.jpg"
+    "image": "/products/apple-watch-series-10.jpg"
   },
   {
     "Brand": "Bose",
@@ -167,7 +167,7 @@
     "discounted_price": "₹32,990",
     "category": "headphones",
     "releaseDate": "2021-09-23",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones.jpg/960px-Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones.jpg"
+    "image": "/products/bose-quietcomfort-45.jpg"
   },
   {
     "Brand": "Apple",
@@ -177,7 +177,7 @@
     "discounted_price": "₹24,900",
     "category": "headphones",
     "releaseDate": "2022-09-23",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/AirPods_Pro_%282nd_generation%29.jpg/960px-AirPods_Pro_%282nd_generation%29.jpg"
+    "image": "/products/apple-airpods-pro-2nd-gen.jpg"
   },
   {
     "Brand": "Sony",
@@ -187,7 +187,7 @@
     "discounted_price": "₹29,990",
     "category": "headphones",
     "releaseDate": "2025-05-15",
-    "image": "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=900&q=80&auto=format&fit=crop"
+    "image": "/products/sony-wh-1000xm6.jpg"
   },
   {
     "Brand": "Dell",
@@ -197,7 +197,7 @@
     "discounted_price": "₹1,89,999",
     "category": "laptops",
     "releaseDate": "2025-01-15",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Dell_XPS_15_%282017%29.png/960px-Dell_XPS_15_%282017%29.png"
+    "image": "/products/dell-xps-15-2025.png"
   },
   {
     "Brand": "Apple",
@@ -207,7 +207,7 @@
     "discounted_price": "₹2,99,900",
     "category": "laptops",
     "releaseDate": "2024-11-08",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/MacBook_Pro_%2816-inch%2C_M4_Pro%2C_Silver%29.jpg/960px-MacBook_Pro_%2816-inch%2C_M4_Pro%2C_Silver%29.jpg"
+    "image": "/products/macbook-pro-16-m4-max.jpg"
   },
   {
     "Brand": "OnePlus",
@@ -217,7 +217,7 @@
     "discounted_price": "₹69,999",
     "category": "smartphones",
     "releaseDate": "2025-01-07",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/OnePlus_13_back.jpg/960px-OnePlus_13_back.jpg"
+    "image": "/products/oneplus-13.jpg"
   },
   {
     "Brand": "Samsung",
@@ -227,7 +227,7 @@
     "discounted_price": "₹1,29,999",
     "category": "smartphones",
     "releaseDate": "2025-02-07",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Samsung_Galaxy_S25_Ultra_Titanium_Silverblue.jpg/960px-Samsung_Galaxy_S25_Ultra_Titanium_Silverblue.jpg"
+    "image": "/products/samsung-galaxy-s25-ultra.jpg"
   },
   {
     "Brand": "Apple",
@@ -237,6 +237,6 @@
     "discounted_price": "₹1,49,900",
     "category": "smartphones",
     "releaseDate": "2024-09-20",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/IPhone_16_Pro_Vector.svg/960px-IPhone_16_Pro_Vector.svg.png"
+    "image": "/products/iphone-16-pro-max.png"
   }
 ]

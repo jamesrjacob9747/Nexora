@@ -3,8 +3,8 @@ import { Cable, Headphones, Laptop, Smartphone, Tablet, Watch } from 'lucide-rea
 
 /**
  * Shop dropdown categories.
- * To add the preview images: put them in public/shop/ and set `image`,
- * e.g. image: '/shop/smartphones.jpg'. Empty = placeholder tile with the icon.
+ * `image` is the category photo (public/categories/), shown in the Shop menu
+ * preview, the home hero carousel and the department tiles. Empty = icon tile.
  */
 export type ShopCategory = {
   name: string
@@ -24,7 +24,7 @@ export const shopCategories: ShopCategory[] = [
     to: '/shop/smartphones',
     icon: Smartphone,
     color: '#8b5cf6',
-    image: '',
+    image: '/categories/smartphones.jpg',
   },
   {
     name: 'Laptops',
@@ -33,7 +33,7 @@ export const shopCategories: ShopCategory[] = [
     to: '/shop/laptops',
     icon: Laptop,
     color: '#3b82f6',
-    image: '',
+    image: '/categories/laptops.jpg',
   },
   {
     name: 'Headphones',
@@ -42,7 +42,7 @@ export const shopCategories: ShopCategory[] = [
     to: '/shop/headphones',
     icon: Headphones,
     color: '#f97316',
-    image: '',
+    image: '/categories/headphones.jpg',
   },
   {
     name: 'Smartwatches',
@@ -51,7 +51,7 @@ export const shopCategories: ShopCategory[] = [
     to: '/shop/smartwatches',
     icon: Watch,
     color: '#22c55e',
-    image: '',
+    image: '/categories/smartwatches.jpg',
   },
   {
     name: 'Tablets',
@@ -60,7 +60,7 @@ export const shopCategories: ShopCategory[] = [
     to: '/shop/tablets',
     icon: Tablet,
     color: '#ec4899',
-    image: '',
+    image: '/categories/tablets.jpg',
   },
   {
     name: 'Accessories',
@@ -69,7 +69,7 @@ export const shopCategories: ShopCategory[] = [
     to: '/shop/accessories',
     icon: Cable,
     color: '#06b6d4',
-    image: '',
+    image: '/categories/accessories.jpg',
   },
 ]
 

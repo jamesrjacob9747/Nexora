@@ -5,8 +5,8 @@ import { productsIn } from './products'
  * Images for the Departments grid, in grid order:
  * Smartphones (big, top left), Laptops and Headphones (stacked on the right),
  * then Smartwatches, Tablets, Accessories along the bottom.
- * To add the images: put them in public/departments/ and set `image`,
- * e.g. image: '/departments/smartphones.jpg'. Empty = placeholder tile.
+ * Each tile shows its category photo (see nav.ts); pass an `image` to tile()
+ * to use a different picture.
  * `devices` is the count shown on the tile ("6 devices"); it is the number
  * of products in that category's JSON file (src/data/products/).
  */
@@ -20,7 +20,7 @@ const cat = (name: string) => {
 
 const tile = (name: string, image = ''): DepartmentTile => {
   const category = cat(name)
-  return { category, devices: productsIn(category.slug).length, image }
+  return { category, devices: productsIn(category.slug).length, image: image || category.image }
 }
 
 export const departmentTiles: DepartmentTile[] = [
