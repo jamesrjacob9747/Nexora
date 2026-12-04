@@ -6,8 +6,9 @@ import { shopCategories, type ShopCategory } from './nav'
  * then Smartwatches, Tablets, Accessories along the bottom.
  * To add the images: put them in public/departments/ and set `image`,
  * e.g. image: '/departments/smartphones.jpg'. Empty = placeholder tile.
+ * `devices` is the count shown on the tile ("6 devices").
  */
-export type DepartmentTile = { category: ShopCategory; image?: string }
+export type DepartmentTile = { category: ShopCategory; devices: number; image?: string }
 
 const cat = (name: string) => {
   const c = shopCategories.find((x) => x.name === name)
@@ -16,10 +17,10 @@ const cat = (name: string) => {
 }
 
 export const departmentTiles: DepartmentTile[] = [
-  { category: cat('Smartphones'), image: '' },
-  { category: cat('Laptops'), image: '' },
-  { category: cat('Headphones'), image: '' },
-  { category: cat('Smartwatches'), image: '' },
-  { category: cat('Tablets'), image: '' },
-  { category: cat('Accessories'), image: '' },
+  { category: cat('Smartphones'), devices: 6, image: '' },
+  { category: cat('Laptops'), devices: 2, image: '' },
+  { category: cat('Headphones'), devices: 5, image: '' },
+  { category: cat('Smartwatches'), devices: 2, image: '' },
+  { category: cat('Tablets'), devices: 2, image: '' },
+  { category: cat('Accessories'), devices: 7, image: '' },
 ]
