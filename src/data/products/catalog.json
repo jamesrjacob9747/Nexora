@@ -37,7 +37,7 @@
     "discounted_price": "₹9,999",
     "category": "headphones",
     "releaseDate": "2023-02-07",
-    "image": ""
+    "image": "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=900&q=80&auto=format&fit=crop"
   },
   {
     "Brand": "Samsung",
@@ -57,7 +57,7 @@
     "discounted_price": "₹89,999",
     "category": "accessories",
     "releaseDate": "2023-08-29",
-    "image": ""
+    "image": "https://images.unsplash.com/photo-1666771410140-0573b232426e?w=900&q=80&auto=format&fit=crop"
   },
   {
     "Brand": "Sony",
@@ -67,7 +67,7 @@
     "discounted_price": "₹2,99,990",
     "category": "accessories",
     "releaseDate": "2022-04-15",
-    "image": ""
+    "image": "https://images.unsplash.com/photo-1646861039459-fd9e3aabf3fb?w=900&q=80&auto=format&fit=crop"
   },
   {
     "Brand": "Apple",
@@ -107,7 +107,7 @@
     "discounted_price": "₹2,999",
     "category": "accessories",
     "releaseDate": "2023-03-01",
-    "image": ""
+    "image": "https://images.unsplash.com/photo-1586254116951-5263e2cdb44c?w=900&q=80&auto=format&fit=crop"
   },
   {
     "Brand": "Apple",
@@ -187,7 +187,7 @@
     "discounted_price": "₹29,990",
     "category": "headphones",
     "releaseDate": "2025-05-15",
-    "image": ""
+    "image": "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=900&q=80&auto=format&fit=crop"
   },
   {
     "Brand": "Dell",

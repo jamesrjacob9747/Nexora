@@ -40,7 +40,7 @@ export default function ProductCard({
                 referrerPolicy="no-referrer"
                 className={`h-full w-full ${
                   // Photos (JPG) fill the box; cut-outs (PNG) sit inside it with padding
-                  /\.jpe?g/i.test(p.image) ? 'object-cover' : `object-contain mix-blend-multiply ${compact ? 'p-5' : 'p-6'}`
+                  /\.jpe?g|images\.unsplash\.com/i.test(p.image) ? 'object-cover' : `object-contain mix-blend-multiply ${compact ? 'p-5' : 'p-6'}`
                 }`}
                 draggable={false}
               />
